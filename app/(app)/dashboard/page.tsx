@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LocalTime } from "@/components/LocalTime";
 import { requireUser } from "@/lib/auth";
 import { one, query } from "@/lib/db";
 import { formatKg, num, round, startOfWeek } from "@/lib/calc";
@@ -195,7 +196,7 @@ export default async function Dashboard() {
               <div className="row" key={s.id}>
                 <div className="r-main">
                   <b>{s.name}</b>
-                  <span>{new Date(s.started_at).toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" })} · {s.sets} sets{s.ended_at ? "" : " · open"}</span>
+                  <span><LocalTime iso={s.started_at} mode="weekday" /> · {s.sets} sets{s.ended_at ? "" : " · open"}</span>
                 </div>
                 <div className="r-val mono">{Math.round(num(s.volume)).toLocaleString()} kg</div>
               </div>
@@ -224,7 +225,7 @@ export default async function Dashboard() {
             <div className="row" key={p.name}>
               <div className="r-main">
                 <b>{p.name}</b>
-                <span>{p.reps} x {round(num(p.weight_kg), 1)} kg · {new Date(p.achieved_at).toLocaleDateString()}</span>
+                <span>{p.reps} x {round(num(p.weight_kg), 1)} kg · <LocalTime iso={p.achieved_at} /></span>
               </div>
               <div className="r-val mono">{round(num(p.value), 1)} kg</div>
             </div>

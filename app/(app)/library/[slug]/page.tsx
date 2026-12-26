@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { one, query } from "@/lib/db";
 import { e1rm, num, round } from "@/lib/calc";
+import { LocalTime } from "@/components/LocalTime";
 
 export const dynamic = "force-dynamic";
 
@@ -72,7 +73,7 @@ export default async function ExercisePage({ params }: { params: Promise<{ slug:
               <div className="row" key={i}>
                 <div className="r-main">
                   <b className="mono">{round(num(h.weight_kg), 1)} kg x {h.reps}</b>
-                  <span>{new Date(h.started_at).toLocaleDateString()}{h.rir ? ` · ${h.rir} RIR` : ""}</span>
+                  <span><LocalTime iso={h.started_at} />{h.rir ? ` · ${h.rir} RIR` : ""}</span>
                 </div>
                 <div className="r-val mono">{round(e1rm(num(h.weight_kg), h.reps), 1)} kg</div>
               </div>

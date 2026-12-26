@@ -2,6 +2,7 @@ import { requireUser } from "@/lib/auth";
 import { one, query } from "@/lib/db";
 import { e1rm, num, round } from "@/lib/calc";
 import { Logger } from "@/components/Logger";
+import { LocalTime } from "@/components/LocalTime";
 
 export const dynamic = "force-dynamic";
 
@@ -81,7 +82,7 @@ export default async function LogPage() {
           <h1>{session ? session.name : "Live workout"}</h1>
           <p>
             {session
-              ? `Started ${new Date(session.started_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}. Sets save the moment you log them.`
+              ? <>Started <LocalTime iso={session.started_at} mode="time" />. Sets save the moment you log them.</>
               : "Fast set logging: pick a movement, type weight and reps, press Log set. Previous performance is pulled for you."}
           </p>
         </div>

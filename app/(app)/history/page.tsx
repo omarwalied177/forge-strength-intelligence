@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { query } from "@/lib/db";
 import { num, round } from "@/lib/calc";
+import { LocalTime } from "@/components/LocalTime";
 
 export const dynamic = "force-dynamic";
 
@@ -42,7 +43,7 @@ export default async function History() {
               <div className="r-main">
                 <b>{s.name}{s.ended_at ? "" : " · open"}</b>
                 <span>
-                  {new Date(s.started_at).toLocaleString(undefined, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
+                  <LocalTime iso={s.started_at} mode="datetime" />
                   {" · "}{s.exercises} exercises · {s.sets} sets
                 </span>
               </div>
