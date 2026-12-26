@@ -7,7 +7,11 @@ export const pool =
   new Pool({
     connectionString: process.env.DATABASE_URL,
     ssl: process.env.DATABASE_URL?.includes("supabase") ? { rejectUnauthorized: false } : undefined,
-    max: 5,
+    // Serverless: each instance holds a small pool and gives connections back quickly,
+    // so a burst of instances cannot exhaust the hosted Postgres connection limit.
+    max: 3,
+    idleTimeoutMillis: 10_000,
+    connectionTimeoutMillis: 10_000,
   });
 
 if (process.env.NODE_ENV !== "production") globalForPool.forgePool = pool;
