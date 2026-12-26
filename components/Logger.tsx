@@ -156,13 +156,19 @@ function ExerciseBlock({ item, pending }: { item: Item; pending: boolean }) {
   const [rir, setRir] = useState<number | null>(last?.rir ?? 2);
   const [type, setType] = useState("working");
   const [busy, startTransition] = useTransition();
+  const [error, setError] = useState<string | null>(null);
 
   const disabled = pending || busy;
+  const valid = Number(weight) > 0 && Number(reps) > 0;
 
   function submit() {
     const w = Number(weight);
     const r = Number(reps);
-    if (!w || !r) return;
+    if (!w || !r) {
+      setError("Enter a weight and a rep count before logging the set.");
+      return;
+    }
+    setError(null);
     startTransition(async () => {
       await logSet({ sessionExerciseId: item.sessionExerciseId, weight: w, reps: r, rir, setType: type });
       router.refresh();
@@ -226,10 +232,12 @@ function ExerciseBlock({ item, pending }: { item: Item; pending: boolean }) {
             </select>
           </div>
         </div>
-        <div>
-          <button className="btn btn-ember" onClick={submit} disabled={disabled}>
+        <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+          <button className="btn btn-ember" onClick={submit} disabled={disabled || !valid}>
             {busy ? "Saving..." : "Log set"}
           </button>
+          {error && <span className="error">{error}</span>}
+          {!valid && !error && <span className="note">Weight and reps are required.</span>}
         </div>
       </div>
     </section>
