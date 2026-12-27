@@ -163,6 +163,8 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--l
 .auth h1 { font-size: 17px; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
 .auth p { margin: 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.6; }
 
+.tabs { display: none; }
+
 @media (max-width: 980px) {
   .shell { grid-template-columns: 1fr; }
   .shell { grid-template-columns: minmax(0, 1fr); }
@@ -170,14 +172,53 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--l
     max-width: 100vw; overflow: hidden;
     border-right: none; border-bottom: 1px solid var(--line); padding: 10px 12px; gap: 10px;
     background: rgba(8, 9, 10, 0.92); backdrop-filter: blur(8px); }
-  .nav { flex-direction: row; gap: 2px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; min-width: 0; flex: 1 1 auto; }
-  .nav::-webkit-scrollbar { display: none; }
-  .nav a { white-space: nowrap; font-size: 12.5px; padding: 7px 9px; }
+  .nav { display: none; }
   .side .wordmark { padding: 0 4px; }
   .side .wordmark span { display: none; }
   .side-foot { margin: 0 0 0 auto; flex-direction: row; align-items: center; gap: 8px; }
   .side-user { display: none; }
-  .main { padding: 22px 18px 60px; }
+
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    background: rgba(9, 10, 11, 0.96);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--line);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+  .tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 6px 2px 5px;
+    border-radius: 8px;
+    color: var(--ink-3);
+    font-size: 9.5px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-weight: 600;
+    position: relative;
+  }
+  .tab span { line-height: 1; }
+  .tab[data-active="true"] { color: var(--ember); background: var(--ember-dim); }
+  .tab[data-active="true"]::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--ember);
+  }
+  .main { padding: 22px 18px 104px; }
   .g-4, .g-3, .g-2, .g-side { grid-template-columns: 1fr; }
   .field-row { grid-template-columns: 1fr 1fr; }
 }

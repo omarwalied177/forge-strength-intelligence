@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { currentUser } from "@/lib/auth";
 import { signOut } from "@/lib/actions";
 import { NavLink } from "@/components/NavLink";
+import { MobileTabs } from "@/components/MobileTabs";
 
 const links = [
   { href: "/dashboard", label: "Command center" },
@@ -37,6 +38,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         </div>
       </aside>
       <main className="main">{children}</main>
+      <MobileTabs />
     </div>
   );
 }
